@@ -559,11 +559,11 @@ test('attachAcpSession includes frozen PDF, text, and image attachments as ACP r
   assert.deepEqual(promptRequest?.params, {
     sessionId: 'session-1',
     prompt: [
-      { type: 'text', text: 'describe this image' },
-      { type: 'resource_link', uri: pdfPath },
-      { type: 'resource_link', uri: textPath },
-      { type: 'resource_link', uri: imagePath },
-    ],
+          { type: 'text', text: 'describe this image' },
+          { type: 'resource_link', name: 'brief.pdf', uri: pdfPath },
+          { type: 'resource_link', name: 'notes.txt', uri: textPath },
+          { type: 'resource_link', name: 'screenshot.png', uri: imagePath },
+        ],
   });
 });
 
@@ -591,10 +591,10 @@ test('attachAcpSession preserves duplicate ordinary image resource links', () =>
   expect(promptRequest?.params).toEqual({
     sessionId: 'session-1',
     prompt: [
-      { type: 'text', text: 'describe both image occurrences' },
-      { type: 'resource_link', uri: imagePath },
-      { type: 'resource_link', uri: imagePath },
-    ],
+          { type: 'text', text: 'describe both image occurrences' },
+          { type: 'resource_link', name: 'ordinary-duplicate.png', uri: imagePath },
+          { type: 'resource_link', name: 'ordinary-duplicate.png', uri: imagePath },
+        ],
   });
 });
 
